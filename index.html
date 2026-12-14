@@ -1,0 +1,1083 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Note</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #593b2c;
+    --accent: #c69b78;
+    --light: #f6eee6;
+    --paper: #fffaf4;
+    --text: #49382e;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #593b2c;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 30px 18px;
+    animation: appear .6s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* OPENING */
+
+#opening {
+    background: #593b2c;
+    color: #f8eee5;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.open-content {
+    width: 100%;
+    max-width: 440px;
+}
+
+.small-label {
+    letter-spacing: 4px;
+    font-size: 10px;
+    opacity: .7;
+    margin-bottom: 25px;
+}
+
+.open-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 12vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.open-content .subtitle {
+    font-size: 13px;
+    line-height: 1.9;
+    opacity: .8;
+    margin-bottom: 38px;
+}
+
+.input-box {
+    width: 100%;
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(255,255,255,.08);
+    color: white;
+    padding: 17px;
+    border-radius: 12px;
+    outline: none;
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.input-box::placeholder {
+    color: rgba(255,255,255,.6);
+}
+
+.main-btn {
+    background: #e7cbb2;
+    color: #593b2c;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 30px;
+    width: 100%;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-3px);
+    background: #fff0df;
+}
+
+.footer-note {
+    font-size: 10px;
+    margin-top: 55px;
+    opacity: .55;
+    letter-spacing: 2px;
+}
+
+/* PASSWORD */
+
+#password {
+    background: #593b2c;
+    color: #f8eee5;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.password-content {
+    max-width: 420px;
+    width: 100%;
+}
+
+.password-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin-bottom: 17px;
+}
+
+.password-content p {
+    font-size: 13px;
+    line-height: 1.9;
+    opacity: .8;
+    margin-bottom: 25px;
+}
+
+.password-input {
+    width: 100%;
+    padding: 17px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(255,255,255,.08);
+    color: white;
+    outline: none;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.password-input::placeholder {
+    color: rgba(255,255,255,.55);
+    letter-spacing: 1px;
+}
+
+.hint {
+    margin-top: 20px;
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+    opacity: .7;
+}
+
+.message {
+    min-height: 22px;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* PERSONAL PAGE */
+
+#memories {
+    background: var(--bg);
+    color: var(--text);
+    align-items: center;
+    justify-content: center;
+    padding: 30px 14px;
+}
+
+.memory-container {
+    width: 100%;
+    max-width: 600px;
+}
+
+.top-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--light);
+    margin-bottom: 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.music-player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.2);
+    padding: 10px 13px;
+    border-radius: 30px;
+    color: white;
+    margin-bottom: 18px;
+    font-size: 11px;
+}
+
+.music-player button {
+    border: none;
+    background: var(--paper);
+    color: var(--text);
+    border-radius: 50%;
+    width: 31px;
+    height: 31px;
+    flex-shrink: 0;
+}
+
+.music-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+}
+
+.paper {
+    background: var(--paper);
+    padding: 32px 25px;
+    border-radius: 5px 22px 5px 22px;
+    min-height: 440px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.paper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 7px;
+    background: var(--accent);
+}
+
+.page-number {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+}
+
+.paper h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(29px, 8vw, 39px);
+    line-height: 1.25;
+    margin-bottom: 22px;
+    color: var(--text);
+}
+
+.paper .story {
+    font-size: 13px;
+    line-height: 2;
+    white-space: pre-line;
+    color: var(--text);
+    opacity: .9;
+}
+
+.signature {
+    margin-top: 32px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--accent);
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 12px;
+}
+
+.nav-btn {
+    background: var(--paper);
+    color: var(--text);
+    border: none;
+    padding: 12px 21px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.nav-btn:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.counter {
+    color: white;
+    font-size: 11px;
+    opacity: .85;
+}
+
+.back-btn {
+    color: white;
+    border: none;
+    background: none;
+    font-size: 11px;
+    opacity: .75;
+    margin-top: 22px;
+}
+
+/* RESPONSIVE */
+
+@media (min-width: 700px) {
+    .paper {
+        padding: 55px 55px;
+        min-height: 520px;
+    }
+
+    .paper .story {
+        font-size: 14px;
+    }
+
+    .screen {
+        padding: 45px;
+    }
+}
+
+@media (max-width: 380px) {
+    .paper {
+        padding: 27px 19px;
+    }
+
+    .paper .story {
+        font-size: 12px;
+    }
+
+    .nav-btn {
+        padding: 11px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+
+<section id="opening" class="screen active">
+    <div class="open-content">
+        <div class="small-label">To You, Always</div>
+
+        <h1>Hello,<br>stranger.</h1>
+
+        <p class="subtitle">
+            Sebelum kita mulai nih, boleh tahu siapa namamu?
+            <br>Tenang, kamu bebas memperkenalkan dirimu kok.
+        </p>
+
+        <input
+            type="text"
+            id="visitorName"
+            class="input-box"
+            placeholder="Tulis namamu di sini..."
+            maxlength="35"
+        >
+
+        <button class="main-btn" onclick="startWebsite()">
+            Let's begin →
+        </button>
+
+        <div class="footer-note">
+            MADE WITH LITTLE MEMORIES
+        </div>
+    </div>
+</section>
+
+
+<!-- PASSWORD -->
+
+<section id="password" class="screen">
+    <div class="password-content">
+
+        <div class="small-label">A LITTLE SECRET</div>
+
+        <h2>Something<br>is waiting for you.</h2>
+
+        <p>
+            Setiap orang punya cerita dan kesan yang berbeda.
+            Ada sesuatu yang sudah disiapkan khusus untukmu.
+            <br><br>
+            Coba masukkan tanggal lahirmu untuk membuka
+            halaman kecil yang menjadi milikmu. Tiap orang beda tanggal lahir, pastinya isinya juga beda ya!
+        </p>
+
+        <input
+            type="password"
+            id="passwordInput"
+            class="password-input"
+            placeholder="DDMMYYYY"
+            inputmode="numeric"
+            maxlength="8"
+        >
+
+        <button class="main-btn" onclick="checkPassword()">
+            Ok!
+        </button>
+
+        <div class="message" id="errorMessage"></div>
+
+        <div class="hint" onclick="showHint()">
+            Lupa password? Minta sedikit petunjuk.
+        </div>
+
+        <button class="back-btn" onclick="showScreen('opening')">
+            ← Kembali
+        </button>
+
+    </div>
+</section>
+
+
+<!-- MEMORIES -->
+
+<section id="memories" class="screen">
+    <div class="memory-container">
+
+        <div class="top-info">
+            <span>hello!</span>
+            <span id="personLabel">???</span>
+        </div>
+
+        <div class="music-player">
+            <button id="musicButton" onclick="toggleMusic()">▶</button>
+            <span class="music-title" id="musicTitle">Your song</span>
+            <span>♫</span>
+        </div>
+
+        <audio id="backgroundMusic" loop></audio>
+
+        <div class="paper">
+
+            <div class="page-number" id="pageNumber">
+                PAGE 01 — 03
+            </div>
+
+            <h2 id="pageTitle">A story for you.</h2>
+
+            <div class="story" id="pageStory"></div>
+
+            <div class="signature" id="pageSignature">
+            
+            </div>
+
+        </div>
+
+        <div class="navigation">
+
+            <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">
+                ← Previous
+            </button>
+
+            <span class="counter" id="pageCounter">01 / 03</span>
+
+            <button class="nav-btn" id="nextBtn" onclick="changePage(1)">
+                Next →
+            </button>
+
+        </div>
+
+        <center>
+            <button class="back-btn" onclick="leaveMemories()">
+                ← Back to beginning
+            </button>
+        </center>
+
+    </div>
+</section>
+
+
+<script>
+
+/* =========================================
+   PENGATURAN WEBSITE
+   EDIT BAGIAN INI UNTUK MENGUBAH ISI
+========================================= */
+
+const people = {
+
+    jales: {
+        password: "15022010",
+        name: "Jaleswaradigna Ramantha Hadi",
+        theme: "#d982a8",
+        accent: "#c76d96",
+        light: "#fbeaf1",
+        text: "#713e56",
+        song: "Jales",
+        music: "ghea.mp3",
+        hint: "Coba ingat tanggal lahirmu sendiri, ya.",
+
+        pages: [
+            {
+                title: "Dear Jales,",
+                text: `Haii, Jaless!!
+
+Di sini aku mau ngucapin terima kasih sebanyak-banyaknya buat kamu, yaaa. Aku bener-bener beruntung bisa punya teman kayak kamu. Bisa kenal sama kamu itu jadi salah satu hal yang bener-bener aku syukuri. Aku bersyukur punya teman sebaik kamu, kamu yang selalu ceria, selalu baik, selalu berusaha membantu teman-teman kamu, dan selalu punya cara sendiri buat menyelesaikan segala sesuatu.
+
+Les, kamu itu bener-bener hebat. You're amazing, and you should know that! Kamu keren, dan aku bangga bisa punya teman kayak kamu. Kamu juga jadi salah satu orang yang selalu memotivasi aku, salah satu alasan yang bikin aku terus berusaha. Karena apa? Karena aku ngelihat kamu sebagai sosok yang keren, sebagai seseorang yang masih remaja, tapi udah bisa punya banyak banget pencapaian. Aku harap kamu selalu sadar kalau semua hal baik yang udah kamu usahakan itu patut dibanggakan.
+
+Semoga hidup kamu selalu dikelilingi sama hal-hal baik dan orang-orang baik ya Les. Doa terbaik selalu buat kamu. Thank you for being you! Terima kasih juga karena selama ini selalu jadi teman yang baik, selalu mau dengerin semua ceritaku, selalu mau nemenin aku, dan selalu ada di banyak cerita yang aku punya.
+
+Aku harap pertemanan kita bisa jadi pertemanan yang awet, yang nggak cuma bertahan sekarang, tapi juga sampai nanti. Semoga kita masih bisa saling cerita, saling dukung, dan ikut bahagia atas pencapaian satu sama lain.
+
+Once again, thank you for everything les. I'm so grateful to have you as my friend. Jangan pernah berhenti jadi orang hebat yang selama ini aku kenal yaaa!`,
+                signature: "A little memory of you"
+            },
+            {
+                title: "And there's more...",
+                text: `Kalau boleh jujur, ada banyak hal yang mungkin tidak selalu sempat disampaikan secara langsung.
+
+Mungkin aku memang jarang ya ngomong hal-hal kayak gini secara langsung, jadi aku sampaikan di sini aja deh.
+
+Les, seperti yang aku tulis tadi, kamu itu udah hebat, udah keren. Tapi, jangan sampai itu jadi alasan buat kamu merasa harus bisa melakukan semuanya yaa. Kamu juga punya batasan, kamu nggak harus selalu memenuhi ekspektasi orang lain, dan kamu juga nggak perlu memaksakan diri cuma untuk memenuhi keinginan orang lain. Kamu ya kamu Les. Lakuin aja apa pun yang memang pengen kamu lakuin. Don't push yourself too hard, okay?
+
+Aku percaya sama kamu. Aku juga yakin kalau kamu pasti tahu apa aja yang terbaik buat diri kamu sendiri. Jadi, kalau ada apa-apa, kalau lagi capek, atau kalau ada hal yang pengen kamu ceritain, cerita aja, yaa. Gapapa banget. Aku selalu siap buat dengerin semua cerita kamu, sama seperti kamu yang selama ini selalu mau dengerin cerita-cerita aku hehee.
+
+Semangat terus yaaa! Intinya, kamu juga harus tahu kalau kamu itu nggak sendiri. Ada aku, Kinan, dan teman-teman kamu lainnya yang selalu siap buat nemenin kamu. You don't have to figure everything out alone. Semoga kita bisa jadi teman yang selalu ada satu sama lain, bukan cuma di saat senang, tapi juga di saat semuanya terasa nggak mudah.
+
+Jaga diri baik-baik ya Les. Jangan lupa bahagia dan jangan terlalu keras sama diri sendiri. You're doing great, and I'm proud of you!
+
+Terima kasih sudah menjadi bagian dari cerita ini. Setiap momen, sekecil apa pun, punya tempatnya sendiri.`,
+                signature: "With all the memories"
+            },
+            {
+                title: "Thank you, Jales!",
+                text: `Terima kasih sudah sampai di halaman terakhir.
+
+Semoga perjalananmu selalu dipenuhi hal-hal baik, orang-orang baik, dan alasan untuk terus tersenyum.
+
+Kalau suatu hari kamu mengingat halaman kecil ini, semoga yang tersisa adalah kenangan yang hangat.
+
+You will always be a part of this little story.`,
+                signature: "Until we meet again."
+            }
+        ]
+    },
+
+
+    kinan: {
+        password: "22112008",
+        name: "Kinanti Faridatul Q.",
+        theme: "#f0a6c3",
+        accent: "#d67d9f",
+        light: "#fff0f5",
+        text: "#713e56",
+        song: "Kinan",
+        music: "ghea.mp3",
+        hint: "Petunjuknya berkaitan dengan tanggal lahirmu.",
+
+        pages: [
+            {
+                title: "Dear Kinan,",
+                text: `Hai, Kinan!
+
+Selamat datang di halaman kecil yang dibuat khusus untukmu. ANJAYYY
+
+Di sini aku mau ngucapin terima kasih yang sebesar-besarnya buat kamuuu. Terima kasih karena selama ini kamu udah jadi pendengar yang baik, udah jadi teman yang baik, dan udah mau nemenin aku sampai sejauh ini. Hahaha, nggak nyangka ya nan, dulu awalnya kita cuma lirik-lirikan, terus mulai ngobrol cuma karena kita satu les bersama mister ed tentunyaa, eh sekarang malah bisa berteman sedekat ini. Lucu juga kalau diinget-inget, wkwkwk.
+
+Oh iya nan, aku juga mau minta maaf yang sebesar-besarnya buat kamu. Kalau mungkin selama ini ada perkataan atau perbuatanku yang kurang berkenan, atau ada sikapku yang tanpa sadar pernah nyakitin kamu, I'm truly sorry, yaa. Aku sadar kalau selama jadi teman, aku juga masih banyak kurangnya. Jadi, tolong selalu ingetin aku kalau memang ada sikap atau perkataanku yang salah, ya. Aku juga masih terus belajar buat jadi teman yang lebih baik.
+
+Aku harap kita bisa selalu berteman, yaaa. Semoga pertemanan kita nggak cuma sampai di sini, tapi bisa terus berlanjut sampai nanti. Thank you for being part of my story, Nan!
+
+Love u, Nan! Tetap semangat, yaaa. Tetap jadi Kinan yang lucuuu, yang centil, dan yang josjis ini, wkwkwk. Jangan berubah jadi orang lain, tetap jadi Kinan yang selama ini aku kenal. Semoga banyak hal baik selalu datang ke hidup kamu. 
+
+Ada cerita yang mungkin sederhana, tetapi tetap layak untuk dikenang.`,
+                signature: "A little memory of you "
+            },
+            {
+                title: "One more thing...",
+                text: `Kadang kita tidak sadar bahwa hal-hal kecil justru menjadi bagian paling berharga dari sebuah perjalanan. UHUYY KELASS KING
+
+Setelah semua kata-kataku tadi, aku mau kasih kamu beberapa pesan, KHUSUS YA BUAT PRINCESS KINAN SEORANGGG. WKWKWK.
+
+Aku harap kamu selalu bahagia, Nan. Aku harap kamu bisa terus menjadi pribadi yang lebih baik setiap harinya. Kurang-kurangin pikiran negatifnya, yaaa (nggak usah etok-etok gaero nan). Terus, jangan terlalu banyak mikirin hal-hal yang belum tentu terjadi. You deserve to be happy, Nan!
+
+Terus, jangan berubah yaaa. Tetap jadi Kinan Mermedku yang lucu, centil, dan josjis ini, wkwkwk. Kalau ada apa-apa, cerita aja, ya. Aku siap banget buat nampung semua cerita kamu, mau cerita panjang lebar sekalipun, aku bakal dengerin, hahaha. Pokok yang masih masuk akal aja si yaaa.
+
+Semoga semua keinginan dan hal-hal yang selama ini kamu usahakan bisa tercapai satu per satu ya Nan. Semoga kamu selalu dikelilingi orang-orang baik dan hal-hal yang bikin kamu bahagia.
+
+And lastly, satu pesan yang paling penting dan nggak boleh dilupakan: KTP-NYA SEGERA DIBUAT, NAN!!!!!`,
+                signature: "With all the memories "
+            },
+            {
+                title: "Thank you, Kinan!",
+                text: `Terima kasih sudah membuka halaman ini sampai akhir.
+
+Semoga kamu selalu menemukan kebahagiaan dalam setiap perjalananmu.
+
+Jangan pernah merasa bahwa semua kenangan indah harus berakhir begitu saja. Sebagian akan selalu tinggal di hati orang-orang yang pernah mengalaminya bersamamu.`,
+                signature: "Until we meet again. "
+            }
+        ]
+    },
+
+
+    afilla: {
+        password: "03032008",
+        name: "Afilla",
+        theme: "#172a4a",
+        accent: "#8098bb",
+        light: "#eaf0fa",
+        text: "#263b5c",
+        song: "Afilla - Lagu Kenangan",
+        music: "music/afilla.mp3",
+        hint: "Ingat kembali tanggal lahirmu.",
+
+        pages: [
+            {
+                title: "Dear Afilla,",
+                text: `Hai, Afilla!
+
+Welcome to your little corner.
+
+[TULIS LONG TEXT HALAMAN PERTAMA DI SINI]
+
+Semua cerita punya tempat untuk pulang, dan mungkin halaman ini bisa menjadi salah satunya.`,
+                signature: "A little memory of you "
+            },
+            {
+                title: "Remember this?",
+                text: `Ada begitu banyak hal yang ingin disimpan dari sebuah perjalanan.
+
+[TULIS LONG TEXT HALAMAN KEDUA DI SINI]
+
+Semoga kamu selalu ingat bahwa kehadiranmu punya arti tersendiri.`,
+                signature: "With all the memories "
+            },
+            {
+                title: "Thank you, Afilla!",
+                text: `Terima kasih sudah menjadi bagian dari cerita ini.
+
+Semoga langkahmu selalu menemukan arah yang baik. Semoga semua hal yang sedang kamu perjuangkan suatu hari bisa menjadi kenyataan.
+
+This is not the end of your story. It's just another beginning.`,
+                signature: "Until we meet again. "
+            }
+        ]
+    },
+
+
+    candra: {
+        password: "04042008",
+        name: "Candra",
+        theme: "#468ccB",
+        accent: "#78b3e3",
+        light: "#e9f5ff",
+        text: "#294b6c",
+        song: "Candra - Lagu Kenangan",
+        music: "music/candra.mp3",
+        hint: "Password ini berhubungan dengan tanggal lahirmu.",
+
+        pages: [
+            {
+                title: "Dear Candra,",
+                text: `Halo, Candra!
+
+Ada satu tempat kecil yang ingin menyimpan sedikit cerita tentangmu.
+
+[TULIS LONG TEXT HALAMAN PERTAMA DI SINI]
+
+Semoga kamu menikmati setiap halaman yang sudah disiapkan.`,
+                signature: "A little memory of you "
+            },
+            {
+                title: "A little reminder...",
+                text: `Tidak semua hal bisa disampaikan melalui percakapan biasa.
+
+[TULIS LONG TEXT HALAMAN KEDUA DI SINI]
+
+Karena itu, beberapa hal sengaja dituliskan agar tidak hanya menjadi sesuatu yang terlupakan.`,
+                signature: "With all the memories "
+            },
+            {
+                title: "Thank you, Candra!",
+                text: `Terima kasih sudah meluangkan waktu untuk membaca semuanya.
+
+Semoga kamu selalu punya keberanian untuk mencoba hal baru dan menjalani hari-hari dengan penuh harapan.
+
+Some memories stay, even when time moves on.`,
+                signature: "Until we meet again. "
+            }
+        ]
+    },
+
+
+    wisnu: {
+        password: "18042010",
+        name: "Wisnu Wibisono",
+        theme: "#172a4a",
+        accent: "#8298ba",
+        light: "#eaf0fa",
+        text: "#263b5c",
+        song: "Wisnu",
+        music: "ghea.mp3",
+        hint: "Coba masukkan tanggal lahirmu.",
+
+        pages: [
+            {
+                title: "Dear Wisnu,",
+                text: `Hai, Wisnu!
+
+Welcome to this little memory.
+
+Halooo, Wisnuuu! Wisnu-nya Ajeng Febria, WKWKWKWK.
+
+Trimakasih, ya Nu, karena selama ini udah selalu ada buat aku, udah selalu mau dengerin cerita-ceritaku, selalu jadi orang yang ngasih support, dan nggak pernah pelit buat ngasih nasihat ke aku. Thank you so much for everything wisnu! Aku bener-bener menghargai semua kebaikan kamu selama ini.
+
+Maaf juga ya, kalau selama jadi teman aku masih banyak kurangnya, masih banyak salahnya, dan mungkin pernah bikin kamu kecewa. Salahku pasti banyak, yaaa, WKWKWK. Tapi, satu hal yang harus u ketahui yhhh, semua kecerewetan dan omelanku itu juga demi kebaikan diri U sendiri. Aku nggak akan secerewet itu kalau km nggak mulai duluan, y. Jadi, jangan protes kalau aku banyak ngomel, WKWKWK.
+
+Semoga kamu selalu dikelilingi oleh orang-orang baik, orang-orang yang bisa menghargai dan mendukung kamu sebagaimana kamu selama ini mendukung orang lain. Semoga semua hal yang sedang kamu usahakan bisa berjalan dengan baik dan satu per satu keinginan kamu bisa tercapai.
+
+Tetap jadi Wisnu yang aku kenal, yaaa. Jangan lupa jaga diri sendiri juga. Once again, thank you for being such a good friend, Nu! Sukses terusss!
+
+Mungkin halaman ini sederhana, tetapi dibuat dengan banyak cerita di dalamnya.`,
+                signature: "A little memory of you "
+            },
+            {
+                title: "A story continues...",
+                text: `Setiap perjalanan punya cerita yang tidak selalu bisa dijelaskan.
+
+Oh iya.... ajuga mau bilang, kalau ada apa-apa, cerita aja yaaa. Beneran deh, jangan semuanya disimpan sendiri. Kamu boleh banget cerita, entah itu tentang hal-hal yang bikin kamu senang, sedih, capek, atau apa pun itu. Aku bakal berusaha buat dengerin kamu. Jangan merasa kalau kamu harus menghadapi semuanya sendirian ya Nu.
+
+Aku juga berharap kamu bisa segera melewati fase-fase yang mungkin selama ini bikin kamu sedih. I hope things get better for you, yaa. Aku harap kamu bisa selalu bahagia, bisa lebih menikmati hari-hari kamu, dan nggak terlalu membebani diri sendiri dengan banyak hal.
+
+Aku yakin kamu bisa terus berkembang dan menjadi pribadi Wisnu yang lebih baik lagi. Pelan-pelan aja, nggak perlu buru-buru, yang penting kamu mau terus berusaha. Jangan lupa juga buat kurang-kurangin kebiasaan buruknya yaaa. Belajar buat lebih memperhatikan diri sendiri juga.
+
+Sekali lagi, doa terbaik selalu buat kamu. Semoga banyak hal baik datang ke hidup kamu, semoga semua urusan kamu dimudahkan, dan semoga kamu selalu punya alasan buat bahagia.
+
+Jaga diri baik-baik, Wisnu-nya Ajeng Febria! WKWKWK.
+Semoga kamu selalu bisa menemukan alasan untuk menghargai setiap proses yang sudah dilalui.`,
+                signature: "With all the memories "
+            },
+            {
+                title: "Thank you, Wisnu!",
+                text: `Terima kasih sudah menjadi salah satu bagian dari cerita ini.
+
+Semoga hari-harimu ke depan dipenuhi hal-hal baik. Teruslah berjalan dan jangan ragu untuk mengejar hal yang kamu impikan.
+
+This little story will always have a place for you.`,
+                signature: "Until we meet again. "
+            }
+        ]
+    },
+
+
+    maurine: {
+        password: "06062008",
+        name: "Maurine",
+        theme: "#702d3d",
+        accent: "#b77c88",
+        light: "#f8e9eb",
+        text: "#62313d",
+        song: "Maurine - Lagu Kenangan",
+        music: "music/maurine.mp3",
+        hint: "Tanggal lahirmu adalah kuncinya.",
+
+        pages: [
+            {
+                title: "Dear Maurine,",
+                text: `Hai, Maurine!
+
+Akhirnya kamu sampai di tempat kecil ini.
+
+[TULIS LONG TEXT HALAMAN PERTAMA DI SINI]
+
+Ada beberapa hal yang ingin disampaikan melalui tulisan sederhana ini.`,
+                signature: "A little memory of you "
+            },
+            {
+                title: "Just for you...",
+                text: `Mungkin tidak semua kenangan bisa kembali, tetapi bukan berarti semuanya harus dilupakan.
+
+[TULIS LONG TEXT HALAMAN KEDUA DI SINI]
+
+Terima kasih karena sudah menjadi bagian dari perjalanan yang berharga.`,
+                signature: "With all the memories "
+            },
+            {
+                title: "Thank you, Maurine!",
+                text: `Terima kasih sudah sampai di halaman terakhir.
+
+Semoga semua hal baik selalu menemukan jalan menuju kehidupanmu.
+
+Jangan lupa bahagia, jangan lupa beristirahat, dan jangan lupa bahwa kamu pernah menjadi bagian dari cerita yang indah ini.
+
+Some people become memories, but their presence never becomes meaningless.`,
+                signature: "Until we meet again. "
+            }
+        ]
+    },
+
+
+    farras: {
+        password: "16012011",
+        name: "Roihan Farras Al Karim",
+        theme: "#242424",
+        accent: "#999999",
+        light: "#eeeeee",
+        text: "#303030",
+        song: "Farras",
+        music: "ghea.mp3",
+        hint: "Coba ingat tanggal lahirmu.",
+
+        pages: [
+            {
+                title: "Dear Farras,",
+                text: `Halo, Farras!
+
+Welcome to your own little page.
+
+Halooo, Farrass?
+
+Kak Ana rasa mungkin kita memang nggak sedekat itu yaa. Sebenernya, ini semua Kak Ana buat khusus untuk beberapa teman yang menurut Kak Ana udah memberikan banyak kebaikan selama ini, dan kamu adalah salah satunya.
+
+Kamu salah satu orang yang udah baik banget sama akuu. Terima kasih ya adikk. Kamu udah selalu jadi orang yang ada buat akuu. Dari awal kenal sampai detik ini, kamu selalu baik, nggak pernah berubah. Kamu selalu mau dengerin cerita-cerita Kak Ana, selalu memaklumi segala ceritaku, selalu ngasih dukungan, dan selalu jadi seseorang yang nggak pernah nge-judge aku atas apa pun yang aku ceritain.
+
+Ras, jujur... aku juga sadar kalau mungkin ada banyak kesalahan aku ke kamu. Aku ngerasa belum bisa memberikan feedback yang sama seperti apa yang selama ini kamu kasih ke aku. Aku belum bisa melakukan hal-hal yang selama ini kamu lakukan buat aku. Padahal, jujur, aku juga pengen banget bisa jadi seseorang yang selalu ada buat kamu, sama seperti kamu yang selama ini selalu ada buat aku. Aku pengen bisa jadi tempat kamu bercerita, tempat kamu berkeluh kesah, dan seseorang yang bisa kamu andalkan. Tapi terkadang aku masih suka takut kalau apa yang aku lakuin justru berlebihan atau malah bikin kamu nggak nyaman.
+
+Thank you for being such a good person ras. Terima kasih karena selama ini udah jadi adik tingkat yang baik, jadi teman yang baik, dan selalu jadi orang yang baik. Jujur, aku nggak pernah nyesel kenal kamu. I'm genuinely grateful that I got to know someone as kind as you.
+
+Sekali lagi, Kak Ana mau minta maaf yaaa. Kalau selama kita kenal ada banyak sikap atau perkataan aku yang kurang berkenan, kalau Kak Ana pernah bikin kamu kecewa, atau kalau selama ini Kak Ana masih belum bisa jadi teman yang baik buat kamu. Aku sadar masih banyak banget kurangnya, dan Kak Ana juga masih terus belajar buat jadi pribadi yang lebih baik.
+
+Kak Ana harap kamu selalu dikelilingi orang-orang baik, orang-orang yang bisa menghargai kamu, mendengarkan kamu, dan memberikan kebaikan yang sama seperti yang selama ini kamu kasih ke orang lain.
+
+Sukses terus yaa Ras! Semoga semua hal baik selalu menyertai setiap langkah kamu. Jangan lupa bahagia dan jangan pernah merasa kalau kebaikan-kebaikan kecil yang kamu lakukan itu nggak berarti. Because trust me, your kindness means a lot.
+
+Once again, thank you for everything adikk!`,
+                signature: "A little memory of you "
+            },
+            {
+                title: "Before you go...",
+                text: `Oh iya ras, ada beberapa hal lagi yang mau Kak Ana sampaikan ke kamu.
+
+Kak Ana mau bilang kalau kamu nggak harus selalu jadi orang yang kuat kok. Kamu boleh banget ngeluapin emosi kamu, kamu boleh nunjukin rasa sedih kamu, dan kamu juga boleh merasa lelah. Kamu nggak harus selalu terlihat baik-baik aja di depan orang lain. It's okay to not be okay sometimes ras.
+
+Kamu juga harus tahu kalau kamu itu nggak sendirian. Ada teman-teman kamu, ada akuu, Farrel, Dhimas, dan teman-teman kamu yang lainnya. Kamu juga boleh bgt cerita ke akuu? Tapi kalau memang kamu belum nyaman atau belum sepenuhnya percaya buat cerita ke aku, itu juga nggak apa-apa. Kamu bisa cerita ke orang lain, ke seseorang yang memang benar-benar kamu percaya dan bikin kamu nyaman. Intinya, jangan pernah merasa kalau kamu harus menghadapi semuanya sendirian ya Ras.
+
+Kamu nggak harus jadi orang lain cuma buat nunjukin seberapa kuatnya kamu. Kamu ya kamu ras. Nggak apa-apa kalau sesekali kamu ngerasa cape, nggak apa-apa kalau ada banyak hal yang lagi kamu pikirin. Kalau memang pengen cerita, ceritain aja, aku bakal dengerin. Tapi kalau belum mau cerita juga nggak apa-apa, aku juga nggak akan maksa. Take your time ya adikk.
+
+Kak Ana harap kamu selalu jadi Farras yang selama ini aku kenal. Tetap jadi orang baik, tetap jadi diri sendiri, dan jangan kehilangan hal-hal baik yang ada di diri kamu.
+
+Oh iya, ada beberapa pesan penting juga nih, WKWKWK. Kurang-kurangin tidur malemnya, kurang-kurangin gamenya, dan kurang-kurangin rokoknya juga yaaa. Semuanya memang boleh-boleh aja, tapi jangan keseringan. Pikirin juga kesehatan dan kebaikan diri kamu sendiri. Jangan sampai hal-hal kecil yang kamu anggap biasa justru merugikan diri kamu nantinya.
+
+Jangan nakal-nakal ya rass. Semoga kamu selalu jadi si anak "TKR 3" yang nggak pernah nakal, seperti yang Kak Ana kenal dari awal MPLS dulu.
+
+Sekali lagi, terima kasih banyak ya ras, untuk semua kebaikan yang udah kamu kasih selama ini. Dan maaf juga kalau selama kita kenal Kak Ana masih banyak salahnya, masih banyak kurangnya, atau pernah bikin kamu kecewa.
+
+I hope life treats you kindly ras. Semoga kamu selalu punya alasan untuk tersenyum, selalu dipertemukan dengan orang-orang baik, dan bisa meraih semua hal yang kamu impikan.
+
+Jaga diri baik-baik, ya, Adikk. You deserve all the good things in life!
+
+Semoga cerita kecil ini bisa menjadi salah satu hal yang menyenangkan untuk diingat.`,
+                signature: "With all the memories "
+            },
+            {
+                title: "Thank you, Farras!",
+                text: `Terima kasih sudah menjadi bagian dari cerita ini.
+
+Semoga perjalananmu selalu dipenuhi kesempatan baru dan pengalaman yang berharga.
+
+Keep growing, keep learning, and keep being yourself.
+
+This is just a small thank you for being part of our story.`,
+                signature: "Until we meet again. "
+            }
+        ]
+    }
+
+};
+
+
+/* =========================================
+   SISTEM WEBSITE
+   BAGIAN INI TIDAK PERLU DIUBAH
+========================================= */
+
+let currentPerson = null;
+let currentPage = 0;
+let visitor = "";
+
+const audio = document.getElementById("backgroundMusic");
+
+function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+function startWebsite() {
+    const name = document.getElementById("visitorName").value.trim();
+
+    if (!name) {
+        alert("Hei, kenalan dulu dong! Isi namamu ya.");
+        return;
+    }
+
+    visitor = name;
+
+    showScreen("password");
+
+    document.getElementById("passwordInput").value = "";
+    document.getElementById("errorMessage").textContent = "";
+}
+
+function checkPassword() {
+    const password = document.getElementById("passwordInput").value.trim();
+
+    currentPerson = Object.values(people).find(person => {
+        return person.password === password;
+    });
+
+    if (!currentPerson) {
+        document.getElementById("errorMessage").textContent =
+            "Password belum tepat. Coba periksa lagi, ya ";
+        return;
+    }
+
+    currentPage = 0;
+
+    document.getElementById("personLabel").textContent =
+        currentPerson.name.toUpperCase() + " ";
+
+    document.getElementById("musicTitle").textContent =
+        currentPerson.song;
+
+    applyTheme();
+
+    showScreen("memories");
+
+    audio.pause();
+    audio.currentTime = 0;
+    audio.src = currentPerson.music;
+    audio.load();
+
+    updatePage();
+
+    audio.play().then(() => {
+        document.getElementById("musicButton").textContent = "Ⅱ";
+    }).catch(() => {
+        document.getElementById("musicButton").textContent = "▶";
+    });
+}
+
+function applyTheme() {
+    const p = currentPerson;
+
+    document.documentElement.style.setProperty("--bg", p.theme);
+    document.documentElement.style.setProperty("--accent", p.accent);
+    document.documentElement.style.setProperty("--light", p.light);
+    document.documentElement.style.setProperty("--text", p.text);
+}
+
+function updatePage() {
+    const page = currentPerson.pages[currentPage];
+
+    document.getElementById("pageNumber").textContent =
+        `PAGE 0${currentPage + 1} — 03`;
+
+    document.getElementById("pageTitle").textContent =
+        page.title;
+
+    document.getElementById("pageStory").textContent =
+        page.text;
+
+    document.getElementById("pageSignature").textContent =
+        page.signature;
+
+    document.getElementById("pageCounter").textContent =
+        `0${currentPage + 1} / 03`;
+
+    document.getElementById("prevBtn").disabled =
+        currentPage === 0;
+
+    document.getElementById("nextBtn").textContent =
+        currentPage === 2 ? "Finish " : "Next →";
+}
+
+function changePage(direction) {
+    const nextPage = currentPage + direction;
+
+    if (nextPage < 0) return;
+
+    if (nextPage >= 3) {
+        leaveMemories();
+        return;
+    }
+
+    currentPage = nextPage;
+    updatePage();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+function toggleMusic() {
+    if (audio.paused) {
+        audio.play().then(() => {
+            document.getElementById("musicButton").textContent = "Ⅱ";
+        }).catch(() => {
+            alert("Lagu belum bisa diputar. Periksa file musiknya, ya.");
+        });
+    } else {
+        audio.pause();
+        document.getElementById("musicButton").textContent = "▶";
+    }
+}
+
+function showHint() {
+    const password = document.getElementById("passwordInput").value;
+
+    if (password) {
+        document.getElementById("passwordInput").value = "";
+    }
+
+    alert("Petunjuk: Setiap orang punya tanggal lahir yang berbeda. Tanyakan petunjuk kepada pembuat website, ya!");
+}
+
+function leaveMemories() {
+    audio.pause();
+    audio.currentTime = 0;
+
+    currentPerson = null;
+    currentPage = 0;
+
+    document.documentElement.style.setProperty("--bg", "#593b2c");
+    document.documentElement.style.setProperty("--accent", "#c69b78");
+    document.documentElement.style.setProperty("--light", "#f6eee6");
+    document.documentElement.style.setProperty("--text", "#49382e");
+
+    showScreen("opening");
+}
+
+document.getElementById("passwordInput").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") checkPassword();
+});
+
+document.getElementById("visitorName").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") startWebsite();
+});
+
+</script>
+
+</body>
+</html>
